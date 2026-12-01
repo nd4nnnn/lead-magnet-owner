@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SablonHub Mitra — Penawaran Spesial Partner Studio &amp; Kit Akselerasi Order</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind Custom Theme Matching SablonHub Dark Studio -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        studio: {
+                            bg: '#0B0D0C',
+                            surface: '#131615',
+                            card: '#161A18',
+                            elevated: '#1C201E',
+                            border: '#242927',
+                            borderLight: '#2F3633',
+                            text: '#F5F7F6',
+                            muted: '#8E9491',
+                            dim: '#5C6360',
+                        },
+                        emeraldStudio: {
+                            DEFAULT: '#229A65',
+                            bright: '#29B373',
+                            soft: 'rgba(34, 154, 101, 0.16)',
+                            border: 'rgba(41, 179, 115, 0.35)',
+                        },
+                        amberStudio: {
+                            DEFAULT: '#D4A857',
+                            soft: 'rgba(212, 168, 87, 0.18)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0B0D0C;
+            color: #F5F7F6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0B0D0C;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #242927;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #363D3A;
+        }
+
+        select.studio-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238E9491' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+        }
+
+        .studio-glow-bg {
+            background: radial-gradient(circle at 50% 45%, rgba(34, 154, 101, 0.22) 0%, rgba(19, 22, 21, 0.9) 58%, #0B0D0C 100%);
+        }
+
+        .ebook-perspective {
+            perspective: 1100px;
+        }
+
+        .ebook-3d {
+            transform: rotateY(-14deg) rotateX(4deg);
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+            box-shadow:
+                -12px 18px 38px rgba(0, 0, 0, 0.72),
+                0 0 42px rgba(34, 154, 101, 0.18);
+        }
+
+        .ebook-3d:hover {
+            transform: rotateY(-5deg) rotateX(1deg) translateY(-4px);
+            box-shadow:
+                -8px 24px 44px rgba(0, 0, 0, 0.8),
+                0 0 54px rgba(41, 179, 115, 0.28);
+        }
+
+        @keyframes highlightRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(41, 179, 115, 0.55);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(41, 179, 115, 0.12);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(41, 179, 115, 0);
+            }
+        }
+
+        .highlight-pulse {
+            animation: highlightRing 1.3s ease-out;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#229A65] selection:text-white">
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY NAVBAR                                                      -->
+    <!-- ===================================================================== -->
+    <header class="w-full border-b border-[#1E2321] bg-[#0B0D0C]/90 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-[1240px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo SablonHub Mitra -->
+            <a href="#top" class="flex items-center gap-2.5 select-none focus:outline-none">
+                <div class="w-8 h-8 rounded-lg bg-[#229A65]/15 border border-[#29B373]/40 flex items-center justify-center text-[#29B373]">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                        <path d="M7 9h10" />
+                        <path d="M8 14h8" />
+                        <path d="M12 9v8" />
+                    </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-display font-bold tracking-tight text-[#F5F7F6] text-lg">
+                        Sablon<span class="text-[#29B373]">Hub</span>
+                    </span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#D4A857]/15 text-[#D4A857] border border-[#D4A857]/30">
+                        Mitra
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm">
+                <a href="#penawaran" class="text-[#8E9491] hover:text-[#F5F7F6] transition font-medium">Penawaran Mitra</a>
+                <a href="#lead-magnet" class="text-[#8E9491] hover:text-[#F5F7F6] transition font-medium">Klaim Partner Kit</a>
+                <a href="#panduan" class="text-[#8E9491] hover:text-[#F5F7F6] transition font-medium">Alur Operasional</a>
+            </nav>
+
+            <!-- Desktop CTA & Mobile Menu Button -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="scrollToLeadMagnet()"
+                    class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#229A65] hover:bg-[#29B373] text-white text-xs sm:text-sm font-semibold transition shadow-md">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>Klaim Penawaran Mitra</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Buka Menu Navigasi"
+                    class="md:hidden p-2.5 rounded-lg border border-[#242927] bg-[#131615] text-[#F5F7F6] hover:border-[#29B373] transition">
+                    <svg id="icon-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                    <svg id="icon-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden border-t border-[#1E2321] bg-[#0D100F] px-5 py-4 space-y-2.5 fade-in">
+            <a href="#penawaran" onclick="closeMobileMenu()"
+                class="block py-2 px-3 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#161A18] hover:text-white transition">Penawaran Mitra</a>
+            <a href="#lead-magnet" onclick="closeMobileMenu()"
+                class="block py-2 px-3 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#161A18] hover:text-white transition">Klaim Partner Kit</a>
+            <a href="#panduan" onclick="closeMobileMenu()"
+                class="block py-2 px-3 rounded-lg text-sm font-medium text-[#D1D5DB] hover:bg-[#161A18] hover:text-white transition">Alur Operasional</a>
+            <button type="button" onclick="closeMobileMenu(); scrollToLeadMagnet();"
+                class="w-full mt-2 py-2.5 px-4 rounded-xl bg-[#229A65] hover:bg-[#29B373] text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Klaim Penawaran Mitra</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top" class="flex-1">
+        <!-- =================================================================== -->
+        <!-- 2. HERO SECTION (OFFER-FIRST FOR STUDIO OWNERS)                     -->
+        <!-- =================================================================== -->
+        <section class="relative overflow-hidden border-b border-[#1E2321]">
+            <div class="max-w-[1240px] mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Column: Partner Offer Hook & CTAs -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161A18] border border-[#2F3633] text-xs font-medium text-[#D1D5DB]">
+                            <span class="w-2 h-2 rounded-full bg-[#D4A857]"></span>
+                            <span>Penawaran Eksklusif Pemilik Workshop &amp; Studio Sablon</span>
+                        </div>
+
+                        <h1
+                            class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[48px] text-[#F5F7F6] leading-[1.13] tracking-tight">
+                            Penawaran Kemitraan SablonHub: <span class="text-[#29B373]">Listing Prioritas Marketplace, Kalender Kuota &amp; Kit Studio.</span>
+                        </h1>
+
+                        <p class="text-sm sm:text-base text-[#8E9491] leading-relaxed max-w-2xl">
+                            Punya workshop sablon tapi jadwal produksi sering bentrok dan susah jangkau pelanggan baru? Klaim <strong
+                                class="text-[#F5F7F6] font-semibold">Paket Penawaran Mitra Awal SablonHub</strong> berisi akses bebas biaya pendaftaran awal, template katalog harga bahan &amp; tinta siap pakai, serta bonus panduan operasional dashboard owner di halaman akhir.
+                        </p>
+
+                        <!-- Primary & Secondary CTAs -->
+                        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                            <button type="button" onclick="scrollToLeadMagnet()"
+                                class="px-6 py-3.5 rounded-xl bg-[#229A65] hover:bg-[#29B373] text-white font-semibold text-sm flex items-center gap-2 transition shadow-lg shadow-[#229A65]/20">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                                <span>Klaim Penawaran &amp; Kit Mitra</span>
+                            </button>
+
+                            <a href="https://nd4nnnn.github.io/Web-Order-Booking/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="px-6 py-3.5 rounded-xl border border-[#2F3633] hover:border-[#F5F7F6] bg-[#131615] text-[#F5F7F6] font-medium text-sm transition">
+                                Daftar Studio Mitra Sekarang
+                            </a>
+                        </div>
+
+                        <!-- Trust Metrics Strip -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[#1E2321]">
+                            <div
+                                class="flex items-center gap-3 bg-[#131615] border border-[#242927] rounded-xl px-4 py-3">
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-[#229A65]/15 text-[#29B373] flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                        <polyline points="9 12 11 14 15 10" />
+                                    </svg>
+                                </span>
+                                <div class="leading-tight">
+                                    <p class="text-xs font-bold text-[#F5F7F6]">Badge Approved</p>
+                                    <p class="text-[11px] text-[#8E9491] mt-0.5">Kredibilitas Terkurasi</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex items-center gap-3 bg-[#131615] border border-[#242927] rounded-xl px-4 py-3">
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-[#D4A857]/15 text-[#D4A857] flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="2" y="5" width="20" height="14" rx="2" />
+                                        <line x1="2" y1="10" x2="22" y2="10" />
+                                    </svg>
+                                </span>
+                                <div class="leading-tight">
+                                    <p class="text-xs font-bold text-[#F5F7F6]">DP 50% Langsung</p>
+                                    <p class="text-[11px] text-[#8E9491] mt-0.5">Transfer ke Admin Studio</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex items-center gap-3 bg-[#131615] border border-[#242927] rounded-xl px-4 py-3">
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-[#229A65]/15 text-[#29B373] flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <line x1="16" y1="2" x2="16" y2="6" />
+                                        <line x1="8" y1="2" x2="8" y2="6" />
+                                        <line x1="3" y1="10" x2="21" y2="10" />
+                                    </svg>
+                                </span>
+                                <div class="leading-tight">
+                                    <p class="text-xs font-bold text-[#F5F7F6]">Kontrol Kuota</p>
+                                    <p class="text-[11px] text-[#8E9491] mt-0.5">Tutup Slot Sekali Klik</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: 3D Partner Offer Kit Mockup Card -->
+                    <div class="lg:col-span-5">
+                        <div
+                            class="studio-glow-bg border border-[#242927] rounded-3xl p-6 sm:p-8 relative overflow-hidden flex flex-col items-center justify-center min-h-[420px]">
+                            <!-- Top Floating Badge -->
+                            <div class="w-full flex items-center justify-between mb-6 relative z-10">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4A857] text-[#1A1408] text-[11px] font-bold tracking-wide shadow">
+                                    PARTNER OFFER • PDF
+                                </span>
+                                <span class="text-[11px] text-[#8E9491] font-medium">Edisi Owner 2026</span>
+                            </div>
+
+                            <!-- 3D Styled Partner Offer Booklet Cover -->
+                            <div class="ebook-perspective py-2 relative z-10 cursor-pointer"
+                                onclick="scrollToLeadMagnet()">
+                                <div
+                                    class="ebook-3d relative w-[235px] sm:w-[260px] h-[335px] sm:h-[365px] rounded-r-2xl rounded-l-md bg-gradient-to-br from-[#1C2320] via-[#131716] to-[#0B0D0C] border border-[#2F3633] p-5 flex flex-col justify-between overflow-hidden">
+                                    <div
+                                        class="absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-[#229A65] via-[#19744B] to-transparent opacity-90">
+                                    </div>
+                                    <div class="absolute inset-y-0 left-3.5 w-[1px] bg-white/10"></div>
+
+                                    <div
+                                        class="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-[#229A65]/15 blur-2xl pointer-events-none">
+                                    </div>
+
+                                    <!-- Cover Header -->
+                                    <div class="pl-3 flex items-center justify-between relative z-10">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-2.5 h-2.5 rounded-sm bg-[#29B373]"></span>
+                                            <span
+                                                class="font-display font-bold text-[11px] tracking-[0.12em] text-[#F5F7F6]">SABLONHUB</span>
+                                        </div>
+                                        <span
+                                            class="text-[9px] font-semibold px-2 py-0.5 rounded bg-[#D4A857]/20 text-[#D4A857] border border-[#D4A857]/40">
+                                            OWNER KIT
+                                        </span>
+                                    </div>
+
+                                    <!-- Cover Center Artwork: Workshop / Screen Print Frame Icon -->
+                                    <div class="pl-3 my-2 flex flex-col items-center relative z-10">
+                                        <svg class="w-24 h-24 opacity-95 drop-shadow-md" viewBox="0 0 200 200"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <rect x="38" y="34" width="124" height="132" rx="14" fill="#161C19"
+                                                stroke="#29B373" stroke-width="2.5" />
+                                            <rect x="52" y="48" width="96" height="84" rx="8" fill="#111614"
+                                                stroke="#2F3633" stroke-width="1.8" />
+                                            <text x="100" y="86" text-anchor="middle" fill="#F5F7F6"
+                                                font-family="Plus Jakarta Sans, sans-serif" font-weight="800"
+                                                font-size="11.5" letter-spacing="1.4">SABLONHUB</text>
+                                            <text x="100" y="102" text-anchor="middle" fill="#D4A857"
+                                                font-family="Inter, sans-serif" font-weight="700"
+                                                font-size="8.5" letter-spacing="1.2">MITRA STUDIO</text>
+                                            <line x1="70" y1="114" x2="130" y2="114" stroke="#29B373" stroke-width="2"
+                                                stroke-linecap="round" />
+                                            <circle cx="72" cy="149" r="4" fill="#29B373" />
+                                            <rect x="84" y="146" width="56" height="6" rx="3" fill="#2F3633" />
+                                        </svg>
+                                    </div>
+
+                                    <!-- Cover Title & Footer -->
+                                    <div class="pl-3 space-y-2 relative z-10">
+                                        <div class="w-8 h-0.5 bg-[#D4A857] rounded-full"></div>
+                                        <h2
+                                            class="font-display font-extrabold text-[15px] sm:text-base leading-snug text-[#F5F7F6] tracking-tight">
+                                            PENAWARAN KEMITRAAN &amp; KIT WORKSHOP
+                                        </h2>
+                                        <p class="text-[10px] text-[#8E9491] leading-relaxed">
+                                            Promo Listing Mitra Awal, Template Katalog Harga &amp; Panduan Dashboard Owner di Halaman Akhir.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Caption Below Mockup -->
+                            <p class="text-xs text-[#A3A9A6] text-center mt-6 relative z-10">
+                                Isi profil singkat workshopmu di bawah untuk membuka Penawaran Mitra &amp; Kit Studio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 3. PENAWARAN & KEUNTUNGAN MITRA SABLONHUB (#penawaran)              -->
+        <!-- =================================================================== -->
+        <section id="penawaran" class="py-16 sm:py-20 border-b border-[#1E2321]">
+            <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-10">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#29B373]">Benefit &amp; Penawaran Owner</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#F5F7F6] mt-2 leading-tight">
+                        Kenapa Workshop Sablon Wajib Bergabung di SablonHub?
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#8E9491] mt-3 leading-relaxed">
+                        Kami membantu studio sablon mengelola katalog, kuota produksi harian, dan alur konfirmasi DP pelanggan dalam satu dashboard yang rapi.
+                    </p>
+                </div>
+
+                <!-- 4-Card Grid Matching Owner Workspace Capabilities -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Card 1 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#29B373]/50 rounded-2xl p-6 transition group">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-[#1C201E] border border-[#2F3633] group-hover:border-[#29B373]/50 flex items-center justify-center text-[#29B373] mb-5 transition">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg text-[#F5F7F6] mb-2">Etalase Publik Terkurasi</h3>
+                        <p class="text-xs sm:text-sm text-[#8E9491] leading-relaxed">
+                            Begitu disetujui (<strong class="text-[#D1D5DB] font-medium">approved</strong>) oleh Super Admin, studiomu langsung tampil di halaman depan marketplace lengkap dengan galeri portofolio karya.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#29B373]/50 rounded-2xl p-6 transition group">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-[#1C201E] border border-[#2F3633] group-hover:border-[#29B373]/50 flex items-center justify-center text-[#29B373] mb-5 transition">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg text-[#F5F7F6] mb-2">Kendali Harga &amp; Biodata</h3>
+                        <p class="text-xs sm:text-sm text-[#8E9491] leading-relaxed">
+                            Atur mandiri <strong class="text-[#D1D5DB] font-medium">katalog harga bahan kaos, daftar jenis tinta</strong>, serta perbarui biodata &amp; nomor WhatsApp admin studio kapan saja.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#D4A857]/50 rounded-2xl p-6 transition group">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-[#1C201E] border border-[#2F3633] group-hover:border-[#D4A857]/50 flex items-center justify-center text-[#D4A857] mb-5 transition">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                                <line x1="9" y1="15" x2="15" y2="15" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg text-[#F5F7F6] mb-2">Kalender Kapasitas Harian</h3>
+                        <p class="text-xs sm:text-sm text-[#8E9491] leading-relaxed">
+                            Sesuaikan <strong class="text-[#D1D5DB] font-medium">kuota produksi per hari</strong> atau tutup tanggal yang sudah penuh secara instan agar antrean workshop tidak pernah overbook.
+                        </p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#29B373]/50 rounded-2xl p-6 transition group">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-[#1C201E] border border-[#2F3633] group-hover:border-[#29B373]/50 flex items-center justify-center text-[#29B373] mb-5 transition">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg text-[#F5F7F6] mb-2">Verifikasi DP &amp; Tracking</h3>
+                        <p class="text-xs sm:text-sm text-[#8E9491] leading-relaxed">
+                            Terima bukti <strong class="text-[#D1D5DB] font-medium">DP 50% langsung di WA studio</strong>, kunci jadwal lewat pop-up verifikasi, dan update status produksi tanpa chat berulang.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 4. LEAD MAGNET SECTION — PENAWARAN MITRA OWNER (#lead-magnet)       -->
+        <!-- =================================================================== -->
+        <section id="lead-magnet" class="py-16 sm:py-24 border-b border-[#1E2321] relative">
+            <div class="max-w-[1160px] mx-auto px-5 sm:px-8">
+                <div id="lead-magnet-card"
+                    class="bg-[#131615] border border-[#29B373]/45 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+                    <!-- Ambient Corner Glow -->
+                    <div
+                        class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#229A65]/15 blur-3xl pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#D4A857]/10 blur-3xl pointer-events-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+                        <!-- Left Column: Partner Offer Value Proposition -->
+                        <div class="lg:col-span-6 space-y-6">
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4A857]/20 border border-[#D4A857]/40 text-xs font-semibold text-[#D4A857]">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <path d="M20 12v10H4V12" />
+                                    <path d="M2 7h20v5H2z" />
+                                    <path d="M12 22V7" />
+                                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                                </svg>
+                                <span>PENAWARAN KHUSUS MITRA STUDIO AWAL</span>
+                            </div>
+
+                            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[#F5F7F6] leading-tight">
+                                Klaim Penawaran Kemitraan &amp; Kit Digital Workshop SablonHub
+                            </h2>
+
+                            <p class="text-sm text-[#8E9491] leading-relaxed">
+                                Khusus pemilik workshop yang mendaftarkan studionya sekarang, dapatkan paket penawaran &amp; perangkat siap pakai berikut:
+                            </p>
+
+                            <!-- Checklist Penawaran Owner -->
+                            <ul class="space-y-3.5 pt-1">
+                                <li class="flex items-start gap-3">
+                                    <span
+                                        class="w-5 h-5 rounded-full bg-[#229A65]/20 text-[#29B373] flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-sm text-[#D1D5DB]"><strong
+                                            class="text-[#F5F7F6] font-semibold">Promo Gratis Biaya Kemitraan &amp; Prioritas Peninjauan Approval</strong> agar studiomu lebih cepat tampil di etalase utama marketplace</span>
+                                </li>
+
+                                <li class="flex items-start gap-3">
+                                    <span
+                                        class="w-5 h-5 rounded-full bg-[#229A65]/20 text-[#29B373] flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-sm text-[#D1D5DB]"><strong
+                                            class="text-[#F5F7F6] font-semibold">Template Katalog Harga Bahan Kaos &amp; Jenis Tinta Sablon</strong> siap salin untuk mempercepat setup toko di dashboard studio</span>
+                                </li>
+
+                                <li class="flex items-start gap-3">
+                                    <span
+                                        class="w-5 h-5 rounded-full bg-[#229A65]/20 text-[#29B373] flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-sm text-[#D1D5DB]"><strong
+                                            class="text-[#F5F7F6] font-semibold">Lembar Kerja Kapasitas Produksi &amp; Formula Margin Sablon</strong> untuk menghitung kuota harian paling optimal di kalender</span>
+                                </li>
+
+                                <li class="flex items-start gap-3">
+                                    <span
+                                        class="w-5 h-5 rounded-full bg-[#D4A857]/20 text-[#D4A857] flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-sm text-[#D1D5DB]"><strong
+                                            class="text-[#F5F7F6] font-semibold">Bonus Halaman Akhir: Panduan Lengkap Registrasi, Verifikasi DP 50% &amp; Update Status Produksi</strong> di dashboard Owner</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Right Column: Interactive Partner Offer Form / Success Unlock Card -->
+                        <div class="lg:col-span-6">
+                            <div class="bg-[#161A18] border border-[#2F3633] rounded-2xl p-6 sm:p-7 shadow-xl">
+
+                                <!-- FORM VIEW -->
+                                <div id="ebook-form-view" class="fade-in">
+                                    <div class="mb-5">
+                                        <h3 class="font-display font-bold text-lg sm:text-xl text-[#F5F7F6]">Klaim Penawaran &amp; Kit Mitra PDF</h3>
+                                        <p class="text-xs text-[#8E9491] mt-1">Isi profil singkat studionya untuk membuka dokumen Penawaran Kemitraan SablonHub &amp; jalur cepat verifikasi.</p>
+                                    </div>
+
+                                    <form id="lead-magnet-form" onsubmit="handleLeadMagnetSubmit(event)"
+                                        class="space-y-4">
+                                        <div>
+                                            <label for="input-nama"
+                                                class="block text-xs font-medium text-[#A3A9A6] mb-1.5">Nama Pemilik / Pengelola Studio</label>
+                                            <input id="input-nama" type="text" required
+                                                placeholder="Contoh: Budi Santoso"
+                                                class="w-full bg-[#1C201E] border border-[#2F3633] focus:border-[#29B373] rounded-xl px-4 py-3 text-sm text-[#F5F7F6] placeholder-[#6B7280] focus:outline-none transition" />
+                                        </div>
+
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                            <div>
+                                                <label for="input-wa"
+                                                    class="block text-xs font-medium text-[#A3A9A6] mb-1.5">Nomor WhatsApp Admin Studio</label>
+                                                <input id="input-wa" type="tel" required placeholder="0812-xxxx-xxxx"
+                                                    class="w-full bg-[#1C201E] border border-[#2F3633] focus:border-[#29B373] rounded-xl px-4 py-3 text-sm text-[#F5F7F6] placeholder-[#6B7280] focus:outline-none transition" />
+                                            </div>
+
+                                            <div>
+                                                <label for="input-kapasitas"
+                                                    class="block text-xs font-medium text-[#A3A9A6] mb-1.5">Kapasitas Produksi / Hari</label>
+                                                <select id="input-kapasitas"
+                                                    class="studio-select w-full bg-[#1C201E] border border-[#2F3633] focus:border-[#29B373] rounded-xl px-4 py-3 text-sm text-[#F5F7F6] focus:outline-none transition">
+                                                    <option value="< 50 Pcs / Hari (Workshop Rintisan)">&lt; 50 Pcs / Hari (Workshop Rintisan)</option>
+                                                    <option value="50 - 150 Pcs / Hari (Studio Menengah)" selected>50 – 150 Pcs / Hari (Studio Menengah)</option>
+                                                    <option value="150 - 300 Pcs / Hari (Produksi Besar)">150 – 300 Pcs / Hari (Produksi Besar)</option>
+                                                    <option value="300+ Pcs / Hari (Skala Konveksi/Pabrik)">300+ Pcs / Hari (Skala Konveksi)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label for="input-studio"
+                                                class="block text-xs font-medium text-[#A3A9A6] mb-1.5">Nama Studio &amp; Kota Domisili</label>
+                                            <input id="input-studio" type="text" required
+                                                placeholder="Contoh: InkCraft Sablon — Bandung"
+                                                class="w-full bg-[#1C201E] border border-[#2F3633] focus:border-[#29B373] rounded-xl px-4 py-3 text-sm text-[#F5F7F6] placeholder-[#6B7280] focus:outline-none transition" />
+                                        </div>
+
+                                        <div>
+                                            <label for="input-email"
+                                                class="block text-xs font-medium text-[#A3A9A6] mb-1.5">Alamat Email Studio</label>
+                                            <input id="input-email" type="email" required placeholder="studio@email.com"
+                                                class="w-full bg-[#1C201E] border border-[#2F3633] focus:border-[#29B373] rounded-xl px-4 py-3 text-sm text-[#F5F7F6] placeholder-[#6B7280] focus:outline-none transition" />
+                                        </div>
+
+                                        <button type="submit"
+                                            class="w-full py-3.5 px-5 rounded-xl bg-[#229A65] hover:bg-[#29B373] text-white font-semibold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-[#229A65]/25 mt-2">
+                                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2.2">
+                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+                                            </svg>
+                                            <span>Buka Penawaran Mitra &amp; Kit Workshop</span>
+                                        </button>
+
+                                        <p class="text-[11px] text-[#6B7280] text-center pt-1">
+                                            Gratis tanpa komitmen • Langsung unduh Partner Kit &amp; Panduan Operasional Owner di halaman akhir.
+                                        </p>
+                                    </form>
+                                </div>
+
+                                <!-- SUCCESS UNLOCK CARD VIEW (Hidden by Default) -->
+                                <div id="ebook-success-view" class="hidden fade-in text-center space-y-5 py-2">
+                                    <div
+                                        class="w-14 h-14 mx-auto rounded-2xl bg-[#229A65]/20 border border-[#29B373]/40 text-[#29B373] flex items-center justify-center">
+                                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2.5">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                            <polyline points="22 4 12 14.01 9 11.01" />
+                                        </svg>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <span
+                                            class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-[#D4A857]/20 text-[#D4A857]">
+                                            PENAWARAN KEMITRAAN &amp; KIT TERBUKA
+                                        </span>
+                                        <h3 class="font-display font-bold text-xl sm:text-2xl text-[#F5F7F6]">
+                                            Selamat Bergabung, <span id="success-user-name"
+                                                class="text-[#29B373]">Owner</span>!
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-[#8E9491] leading-relaxed max-w-md mx-auto">
+                                            Silakan unduh <strong class="text-[#F5F7F6]">Paket Penawaran Kemitraan &amp; Kit Workshop SablonHub (PDF)</strong> di bawah ini, lalu lanjutkan registrasi studio agar segera ditinjau Super Admin.
+                                        </p>
+                                    </div>
+
+                                    <div class="space-y-2.5 pt-2">
+                                        <a id="btn-download-gdrive" href="#" target="_blank" rel="noopener noreferrer"
+                                            class="w-full py-3.5 px-5 rounded-xl bg-[#229A65] hover:bg-[#29B373] text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition shadow-lg shadow-[#229A65]/25">
+                                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2.2">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                                <polyline points="7 10 12 15 17 10" />
+                                                <line x1="12" y1="15" x2="12" y2="3" />
+                                            </svg>
+                                            <span>Unduh Penawaran Mitra &amp; Kit Workshop (PDF)</span>
+                                        </a>
+
+                                        <a href="https://nd4nnnn.github.io/Web-Order-Booking/" target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="w-full py-3 px-5 rounded-xl bg-[#F5F7F6] hover:bg-white text-[#0B0D0C] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                            <span>Lanjut ke Halaman Registrasi Mitra Studio</span>
+                                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2.2">
+                                                <line x1="5" y1="12" x2="19" y2="12" />
+                                                <polyline points="12 5 19 12 12 19" />
+                                            </svg>
+                                        </a>
+
+                                        <a id="btn-wa-consult" href="#" target="_blank" rel="noopener noreferrer"
+                                            class="w-full py-3 px-5 rounded-xl border border-[#2F3633] hover:border-[#29B373] bg-[#1C201E] text-[#F5F7F6] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                            <svg class="w-4 h-4 text-[#29B373] shrink-0" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                                            </svg>
+                                            <span>Konfirmasi Prioritas Approval via WA Pusat</span>
+                                        </a>
+                                    </div>
+
+                                    <div class="pt-2 border-t border-[#242927]">
+                                        <button type="button" onclick="resetLeadMagnetForm()"
+                                            class="text-xs text-[#8E9491] hover:text-[#F5F7F6] underline underline-offset-4 transition">
+                                            Isi ulang data studio lain
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 5. PANDUAN SINGKAT ALUR OWNER SABLONHUB (DI BAGIAN AKHIR) (#panduan) -->
+        <!-- =================================================================== -->
+        <section id="panduan" class="py-16 sm:py-20 bg-[#0D100F]">
+            <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-[#8E9491]">Panduan Singkat Operasional Owner</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#F5F7F6] mt-2 leading-tight">
+                            Panduan 5 Tahap Registrasi hingga Kelola Order di SablonHub
+                        </h2>
+                        <p class="text-sm text-[#8E9491] mt-2.5 leading-relaxed">
+                            Alur kerja lengkap bagi pemilik studio: mulai dari pendaftaran mitra, persetujuan pusat, pengaturan katalog &amp; kuota kalender, hingga verifikasi DP 50%.
+                        </p>
+                    </div>
+                    <a href="https://nd4nnnn.github.io/Web-Order-Booking/" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#161A18] border border-[#2F3633] hover:border-[#29B373] text-xs sm:text-sm font-semibold text-[#F5F7F6] transition self-start md:self-auto">
+                        <span>Buka Registrasi Mitra</span>
+                        <svg class="w-4 h-4 text-[#29B373]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- 5-Step Flow Grid Matching Exact SablonHub Owner System -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 relative">
+                    <!-- Step 1 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#29B373]/60 rounded-2xl p-5 flex flex-col justify-between transition relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-[#229A65]/15 border border-[#29B373]/40 text-[#29B373] font-display font-bold text-sm flex items-center justify-center">
+                                    01
+                                </span>
+                                <span class="text-[11px] font-medium text-[#5C6360]">Registrasi Mitra</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-base text-[#F5F7F6] mb-2 leading-snug">
+                                Isi Data Akun &amp; Profil Studio
+                            </h3>
+                            <p class="text-xs text-[#8E9491] leading-relaxed">
+                                Daftarkan studio melalui halaman registrasi mitra dengan mengisi data akun, nama studio, kota, serta nomor WhatsApp aktif admin studio.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-4 pt-3 border-t border-[#1E2321] flex items-center gap-1.5 text-[11px] text-[#8E9491] font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#8E9491]"></span>
+                            Status Awal: Pending
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#29B373]/60 rounded-2xl p-5 flex flex-col justify-between transition relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-[#229A65]/15 border border-[#29B373]/40 text-[#29B373] font-display font-bold text-sm flex items-center justify-center">
+                                    02
+                                </span>
+                                <span class="text-[11px] font-medium text-[#5C6360]">Approval Pusat</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-base text-[#F5F7F6] mb-2 leading-snug">
+                                Peninjauan Super Admin
+                            </h3>
+                            <p class="text-xs text-[#8E9491] leading-relaxed">
+                                Akses ruang kerja dibatasi middleware hingga Super Admin meninjau dan menyetujui pendaftaran studionya menjadi <strong class="text-[#D1D5DB] font-medium">approved</strong> di dashboard pusat.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-4 pt-3 border-t border-[#1E2321] flex items-center gap-1.5 text-[11px] text-[#29B373] font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#29B373]"></span>
+                            Akses Dashboard Terbuka
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#29B373]/60 rounded-2xl p-5 flex flex-col justify-between transition relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-[#229A65]/15 border border-[#29B373]/40 text-[#29B373] font-display font-bold text-sm flex items-center justify-center">
+                                    03
+                                </span>
+                                <span class="text-[11px] font-medium text-[#5C6360]">Setup Toko &amp; Kuota</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-base text-[#F5F7F6] mb-2 leading-snug">
+                                Atur Katalog &amp; Kalender Kuota
+                            </h3>
+                            <p class="text-xs text-[#8E9491] leading-relaxed">
+                                Lengkapi harga bahan kaos, daftar jenis tinta sablon, foto portofolio publik, atur kuota harian kalender (atau tutup tanggal penuh), serta update nomor WA sewaktu-waktu.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-4 pt-3 border-t border-[#1E2321] flex items-center gap-1.5 text-[11px] text-[#29B373] font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#29B373]"></span>
+                            Tayang di Marketplace
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#29B373]/60 rounded-2xl p-5 flex flex-col justify-between transition relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-[#D4A857]/15 border border-[#D4A857]/40 text-[#D4A857] font-display font-bold text-sm flex items-center justify-center">
+                                    04
+                                </span>
+                                <span class="text-[11px] font-medium text-[#5C6360]">Verifikasi DP 50%</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-base text-[#F5F7F6] mb-2 leading-snug">
+                                Konfirmasi DP &amp; Kunci Jadwal
+                            </h3>
+                            <p class="text-xs text-[#8E9491] leading-relaxed">
+                                Saat bukti transfer DP 50% masuk ke WhatsApp admin studio, klik <strong class="text-[#D1D5DB] font-medium">Verifikasi DP</strong> di dashboard (pilih metode bayar &amp; unggah bukti) agar tanggal produksi resmi terkunci.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-4 pt-3 border-t border-[#1E2321] flex items-center gap-1.5 text-[11px] text-[#D4A857] font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#D4A857]"></span>
+                            Slot Kalender Terkunci
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div
+                        class="bg-[#131615] border border-[#242927] hover:border-[#29B373]/60 rounded-2xl p-5 flex flex-col justify-between transition relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-[#229A65] text-white font-display font-bold text-sm flex items-center justify-center shadow">
+                                    05
+                                </span>
+                                <span class="text-[11px] font-medium text-[#5C6360]">Update Produksi</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-base text-[#F5F7F6] mb-2 leading-snug">
+                                Perbarui Status Bertahap
+                            </h3>
+                            <p class="text-xs text-[#8E9491] leading-relaxed">
+                                Update progres pesanan dari dashboard studio: <strong class="text-[#D1D5DB] font-medium">Antrean &rarr; Setting Film &rarr; Sablon &rarr; Finishing &amp; QC &rarr; Selesai</strong> agar otomatis terpantau pelanggan.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-4 pt-3 border-t border-[#1E2321] flex items-center gap-1.5 text-[11px] text-[#F5F7F6] font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#F5F7F6]"></span>
+                            Sinkron ke Dashboard Pelanggan
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compact Customer Cross-Link Strip -->
+                <div
+                    class="mt-8 bg-[#131615] border border-[#242927] rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-[#229A65]/15 text-[#29B373] text-[11px] font-semibold">
+                                UNTUK PEMESAN KAOS
+                            </span>
+                            <h4 class="font-display font-semibold text-sm sm:text-base text-[#F5F7F6]">
+                                Sedang Mencari Studio Sablon Terverifikasi untuk Acara atau Brand?
+                            </h4>
+                        </div>
+                        <p class="text-xs text-[#8E9491] leading-relaxed max-w-3xl">
+                            Jelajahi daftar studio mitra terverifikasi di halaman depan SablonHub, bandingkan harga bahan &amp; jenis tinta, cek ketersediaan tanggal kalender, dan kunci slot produksimu dengan DP 50%.
+                        </p>
+                    </div>
+                    <a href="https://nd4nnnn.github.io/Web-Order-Booking/" target="_blank" rel="noopener noreferrer"
+                        class="shrink-0 px-4 py-2.5 rounded-xl border border-[#2F3633] hover:border-[#29B373] bg-[#1C201E] text-xs font-semibold text-[#F5F7F6] transition">
+                        Jelajahi Marketplace Pelanggan
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 6. FOOTER                                                             -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-[#1E2321] bg-[#0B0D0C]">
+        <div class="max-w-[1240px] mx-auto px-5 sm:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-10 border-b border-[#1E2321]">
+                <!-- Brand Info -->
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#top" class="inline-flex items-center gap-2.5 select-none">
+                        <div class="w-8 h-8 rounded-lg bg-[#229A65]/15 border border-[#29B373]/40 flex items-center justify-center text-[#29B373]">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3" />
+                                <path d="M7 9h10" />
+                                <path d="M8 14h8" />
+                                <path d="M12 9v8" />
+                            </svg>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold tracking-tight text-[#F5F7F6] text-lg">
+                                Sablon<span class="text-[#29B373]">Hub</span>
+                            </span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#D4A857]/15 text-[#D4A857] border border-[#D4A857]/30">
+                                Mitra
+                            </span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-[#8E9491] max-w-sm leading-relaxed">
+                        Platform kemitraan &amp; sistem manajemen jadwal produksi khusus pemilik studio sablon kaos di Indonesia.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-display font-semibold text-sm text-[#F5F7F6]">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm text-[#8E9491]">
+                        <li><a href="#penawaran" class="hover:text-[#F5F7F6] transition">Penawaran Mitra</a></li>
+                        <li><a href="#lead-magnet" class="hover:text-[#F5F7F6] transition">Klaim Partner Kit</a></li>
+                        <li><a href="#panduan" class="hover:text-[#F5F7F6] transition">Alur Operasional Owner</a></li>
+                    </ul>
+                </div>
+
+                <!-- Partner Registration Link -->
+                <div class="md:col-span-4 space-y-3 md:text-right">
+                    <h4 class="font-display font-semibold text-sm text-[#F5F7F6]">Siap Daftarkan Studiomu?</h4>
+                    <p class="text-xs text-[#8E9491]">Lengkapi profil studio, dapatkan status Approved, dan mulai kelola kuota produksi harian.</p>
+                    <div class="pt-1">
+                        <a href="https://nd4nnnn.github.io/Web-Order-Booking/" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F5F7F6] hover:bg-white text-[#0B0D0C] font-semibold text-sm transition shadow">
+                            <span>Daftar Mitra Studio SablonHub</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7280]">
+                <p>&copy; 2026 SablonHub Mitra Indonesia. Seluruh hak cipta dilindungi.</p>
+                <p>Partner Studio Dashboard &bull; Daily Quota &amp; DP Verification System</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: CONFIG, TOAST, MOBILE MENU & PARTNER LEAD MAGNET LOGIC    -->
+    <!-- ===================================================================== -->
+    <script>
+        const PARTNER_KIT_GDRIVE_LINK = "https://drive.google.com/drive/folders/1_J5FrbNHESJxc0ewugORbNh05kD1ARHg?usp=drive_link";
+        const WHATSAPP_PARTNERSHIP = "6283839765045";
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const borderClass = type === 'error'
+                ? 'border-[#C75D5D]/60 bg-[#1B1313]'
+                : 'border-[#29B373]/50 bg-[#131916]';
+            const iconColor = type === 'error' ? '#C75D5D' : '#29B373';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border ${borderClass} text-[#F5F7F6] text-xs font-medium shadow-2xl fade-in max-w-sm`;
+            toast.innerHTML = `
+        <svg class="w-4 h-4 shrink-0" style="color:${iconColor}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          ${type === 'error'
+                    ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
+                    : '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'}
+        </svg>
+        <span>${message}</span>
+      `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-4px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3400);
+        }
+
+        function scrollToLeadMagnet() {
+            const section = document.getElementById('lead-magnet');
+            const card = document.getElementById('lead-magnet-card');
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            if (card) {
+                card.classList.remove('highlight-pulse');
+                void card.offsetWidth;
+                card.classList.add('highlight-pulse');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-menu-open');
+            const iconClose = document.getElementById('icon-menu-close');
+            if (!menu) return;
+
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            if (iconOpen && iconClose) {
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-menu-open');
+            const iconClose = document.getElementById('icon-menu-close');
+            if (menu) menu.classList.add('hidden');
+            if (iconOpen) iconOpen.classList.remove('hidden');
+            if (iconClose) iconClose.classList.add('hidden');
+        }
+
+        function handleLeadMagnetSubmit(event) {
+            event.preventDefault();
+
+            try {
+                const nama = document.getElementById('input-nama').value.trim();
+                const wa = document.getElementById('input-wa').value.trim();
+                const kapasitas = document.getElementById('input-kapasitas').value;
+                const studio = document.getElementById('input-studio').value.trim();
+                const email = document.getElementById('input-email').value.trim();
+
+                if (!nama || !wa || !studio || !email) {
+                    showToast('Mohon lengkapi nama pemilik, WhatsApp, nama studio, dan email.', 'error');
+                    return;
+                }
+
+                const nameDisplay = document.getElementById('success-user-name');
+                if (nameDisplay) nameDisplay.textContent = `${nama} (${studio})`;
+
+                const downloadBtn = document.getElementById('btn-download-gdrive');
+                if (downloadBtn) downloadBtn.href = PARTNER_KIT_GDRIVE_LINK;
+
+                const waMessage = `Halo Tim Partnership SablonHub, saya ${nama} pemilik studio "${studio}" sudah klaim Penawaran Kemitraan & Kit Workshop.
+
+Detail Studio:
+• Nama Studio & Kota: ${studio}
+• Kapasitas Produksi: ${kapasitas}
+• Email: ${email}
+• No. WA Admin Studio: ${wa}
+
+Mohon info prioritas peninjauan approval pendaftaran mitra studio saya ya.`;
+                const waBtn = document.getElementById('btn-wa-consult');
+                if (waBtn) {
+                    waBtn.href = `https://wa.me/${WHATSAPP_PARTNERSHIP}?text=${encodeURIComponent(waMessage)}`;
+                }
+
+                document.getElementById('ebook-form-view').classList.add('hidden');
+                document.getElementById('ebook-success-view').classList.remove('hidden');
+
+                showToast('Penawaran Mitra terbuka! Silakan unduh Kit Workshop SablonHub.');
+            } catch (err) {
+                console.error('Gagal memproses form Penawaran Mitra:', err);
+                showToast('Terjadi kesalahan saat membuka penawaran. Silakan coba lagi.', 'error');
+            }
+        }
+
+        function resetLeadMagnetForm() {
+            const form = document.getElementById('lead-magnet-form');
+            if (form) form.reset();
+
+            document.getElementById('ebook-success-view').classList.add('hidden');
+            document.getElementById('ebook-form-view').classList.remove('hidden');
+        }
+    </script>
+</body>
+
+</html>
